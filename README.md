@@ -1,5 +1,9 @@
 # dsh-yuque-sync
 
+[![npm version](https://img.shields.io/npm/v/dsh-yuque-sync?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-yuque-sync)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-yuque-sync?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-yuque-sync?ref=badge)
+
 简体中文 | [English](README-en.md)
 
 **面向 DeepSeek Harness 的本地优先语雀知识库镜像同步插件：完整保留目录树（TOC）与 Lake 块元数据注释，内置 `base_sha256` 乐观锁三方冲突保护（绝不盲目覆盖远端）与令牌桶限流器。**
@@ -33,6 +37,11 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-yuque-sync'
 > 把团队语雀知识库拉取到 `./yuque-mirror/`，在本地离线搜索包含“发布规范”的文档，并检查当前有没有本地已修改但未同步的文档或冲突文件。
 
 卸载请执行 `dsh plugin --profile <name> remove dsh-yuque-sync`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -75,7 +84,7 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-yuque-sync'
 
 - **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`
-- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`cordis ^4.0.0`
+- **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ
 

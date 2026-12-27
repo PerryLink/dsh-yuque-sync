@@ -1,0 +1,3 @@
+- insert:
+    - id: perrylink-yuque-sync
+      name: 'dsh-yuque-sync'

@@ -1,0 +1,75 @@
+{
+  "name": "dsh-yuque-sync",
+  "version": "0.1.0",
+  "description": "Local-first Yuque mirror preserving TOC/Lake metadata with base_sha256 optimistic-lock 3-way merge and token-bucket rate limiter for DSH",
+  "license": "Apache-2.0",
+  "author": "PerryLink",
+  "type": "module",
+  "packageManager": "pnpm@11.28.5",
+  "engines": {
+    "node": ">=24.9.0 <25",
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0"
+  },
+  "main": "./dist/plugin/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/plugin/index.d.ts",
+      "import": "./dist/plugin/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/engine.d.ts",
+      "import": "./dist/core/engine.js"
+    }
+  },
+  "files": [
+    "dist",
+    "cordis.patch.yml",
+    "README.md",
+    "README-en.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "capabilities": [
+      "tools:register"
+    ],
+    "labels": [
+      "yuque",
+      "pkm",
+      "sync",
+      "markdown"
+    ]
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "yuque",
+    "markdown",
+    "pkm",
+    "sync",
+    "perrylink"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "check": "pnpm run build && pnpm run test"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.5 <5.0.0 || ~4.2.0-alpha.4 || ~4.2.2-alpha.3",
+    "@deepseek-ai/dsh-tools": ">=0.4.0-rc.1 <0.5.0-0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.2-alpha.3",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.1",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.2"
+  }
+}

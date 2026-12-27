@@ -7,7 +7,7 @@
   "type": "module",
   "packageManager": "pnpm@11.28.5",
   "engines": {
-    "node": ">=24.9.0 <25",
+    "node": ">=24.9.0 <25 || >=26.13.1",
     "dsh": ">=0.4.0-rc.1 <0.5.0-0"
   },
   "main": "./dist/plugin/index.js",

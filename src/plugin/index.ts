@@ -9,8 +9,8 @@ interface ToolRegistryLike {
 }
 
 export function apply(ctx: Context): void {
-  const fiber = (ctx as unknown as { fiber?: { signal?: AbortSignal; uid?: number | null } }).fiber;
-  if (fiber?.signal?.aborted || fiber?.uid === null) {
+  const fiber = (ctx as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal; uid?: number | null } }).fiber;
+  if (fiber?.isDisposed || fiber?.signal?.aborted || fiber?.uid === null) {
     return;
   }
 

@@ -9,7 +9,7 @@
 **面向 DeepSeek Harness 的本地优先语雀知识库镜像同步插件：完整保留目录树（TOC）与 Lake 块元数据注释，内置 `base_sha256` 乐观锁三方冲突保护（绝不盲目覆盖远端）与令牌桶限流器。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero native deps
+DSH `>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · Zero native deps
 <!-- /automd:compat -->
 
 > **双轴隐私边界**：轴1 执行隔离：`Plugin Local-Only Mirror + Keyseam Ref`（镜像检索、变更 Diff 与三方冲突合并均在本地完成，外部 API Token 托管于 `dsh-keyseam`）；轴2 端到端数据边界：`Egress: Unknown (Host-Managed)`（本地镜像检索命中的文档片段会进入宿主 LLM 上下文，取决于宿主机模型端点）。
@@ -82,8 +82,8 @@ dsh --profile <name> --dump-config | Select-String 'perrylink-yuque-sync'
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25 || >=26.13.1`
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式）
+- **Node.js**：`^24.22.3 || >=26.13.1`
 - **Peer Dependencies**：`@deepseek-ai/dsh-tools >=0.4.0-rc.1 <0.5.0-0`、`@deepseek-ai/cordis >=4.0.5 <5.0.0`
 
 ## FAQ

@@ -7,7 +7,7 @@
   "type": "module",
   "packageManager": "pnpm@11.28.5",
   "engines": {
-    "node": ">=24.9.0 <25 || >=26.13.1",
+    "node": "^24.22.3 || >=26.13.1",
     "dsh": ">=0.4.0-rc.1 <0.5.0-0"
   },
   "main": "./dist/plugin/index.js",
@@ -34,7 +34,10 @@
       "patch": "./cordis.patch.yml"
     },
     "capabilities": [
-      "tools:register"
+      "tools:register",
+      "fs:read",
+      "fs:write",
+      "network:egress"
     ],
     "labels": [
       "yuque",
@@ -63,7 +66,7 @@
     "check": "pnpm run build && pnpm run test"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": ">=4.0.5 <5.0.0 || ~4.2.0-alpha.4 || ~4.2.2-alpha.3",
+    "@deepseek-ai/cordis": ">=4.0.5 <5.0.0 || ~4.2.0-alpha.4 || ~4.2.2-alpha.3 || ^4.3.0",
     "@deepseek-ai/dsh-tools": ">=0.4.0-alpha.1 <0.5.0-0"
   },
   "devDependencies": {

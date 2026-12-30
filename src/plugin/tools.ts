@@ -70,6 +70,7 @@ export function createYuqueSyncTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return boundedJson(searchLocalMirror({ ...args, limit: args.limit ?? 20 }))
     },
@@ -85,6 +86,7 @@ export function createYuqueSyncTools() {
       schema: { type: 'string' },
       render: (_args, value) => text(value),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return boundedJson(diffMirrorChanges(args.mirrorDir))
     },

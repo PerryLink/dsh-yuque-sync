@@ -42,9 +42,9 @@ function sha256Text(s: string): string {
 
 function atomicWrite(filePath: string, content: string): void {
   const abs = resolve(filePath);
-  mkdirSync(dirname(abs), { recursive: true });
+  mkdirSync(dirname(abs), { recursive: true, mode: 0o700 });
   const tmp = `${abs}.${process.pid}.${Date.now()}.tmp`;
-  writeFileSync(tmp, content, 'utf8');
+  writeFileSync(tmp, content, { encoding: 'utf8', mode: 0o600 });
   renameSync(tmp, abs);
 }
 

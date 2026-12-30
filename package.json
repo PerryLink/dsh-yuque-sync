@@ -1,6 +1,6 @@
 {
   "name": "dsh-yuque-sync",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Local-first Yuque mirror preserving TOC/Lake metadata with base_sha256 optimistic-lock 3-way merge and token-bucket rate limiter for DSH",
   "license": "Apache-2.0",
   "author": "PerryLink",

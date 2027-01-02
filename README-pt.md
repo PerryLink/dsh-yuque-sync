@@ -4,7 +4,7 @@
 
 **Espelho local-first do Yuque com preservação de TOC/Lake e bloqueio otimista base_sha256 para DSH 0.4.x**
 
-DSH 0.4.x · v0.1.2 · Local-First Mirror + Keyseam Ref · Zero Configuração
+DSH 0.4.x · v0.1.3 · Local-First Mirror + Keyseam Ref · Zero Configuração
 
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · **Português** · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 

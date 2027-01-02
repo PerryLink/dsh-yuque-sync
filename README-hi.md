@@ -4,7 +4,7 @@
 
 **DSH 0.4.x के लिए लोकल-फ़र्स्ट Yuque मिरर सिंक और base_sha256 ऑप्टिमिस्टिक-लॉक कॉन्फ़्लिक्ट सुरक्षा प्लगइन**
 
-DSH 0.4.x · v0.1.2 · Local-First Mirror + Keyseam Ref · शून्य कॉन्फ़िगरेशन
+DSH 0.4.x · v0.1.3 · Local-First Mirror + Keyseam Ref · शून्य कॉन्फ़िगरेशन
 
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · **हिन्दी** · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 

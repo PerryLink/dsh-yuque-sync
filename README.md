@@ -4,7 +4,7 @@
 
 **面向 DSH 0.4.x 的本地优先语雀知识库镜像同步与乐观锁三方冲突保护插件**
 
-DSH 0.4.x · v0.1.2 · Local-First Mirror + Keyseam Ref · 零配置
+DSH 0.4.x · v0.1.3 · Local-First Mirror + Keyseam Ref · 零配置
 
 **简体中文** · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 

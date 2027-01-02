@@ -4,7 +4,7 @@
 
 **DSH 0.4.x용 로컬 우선 Yuque 미러 동기화 및 base_sha256 낙관적 잠금 충돌 보호 플러그인**
 
-DSH 0.4.x · v0.1.2 · Local-First Mirror + Keyseam Ref · 제로 설정
+DSH 0.4.x · v0.1.3 · Local-First Mirror + Keyseam Ref · 제로 설정
 
 [简体中文](README.md) · [English](README-en.md) · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · **한국어** · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 

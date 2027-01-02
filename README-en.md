@@ -1,97 +1,55 @@
+<div align="center">
+
 # dsh-yuque-sync
 
-[简体中文](README.md) | English
+**Local-first Yuque mirror with TOC/Lake metadata preservation and base_sha256 optimistic-lock conflict protection for DSH 0.4.x**
 
-> Bidirectional Yuque knowledge-base mirror with local full-text search, 3-way diffing, conflict resolution, and confirm-gated push (`perrylink-yuque-sync`).
+DSH 0.4.x · v0.1.2 · Local-First Mirror + Keyseam Ref · Zero-Config
 
-<!-- automd:compat -->
-- **DSH Compatibility**: `>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**: `>=24.9.0 <25 || >=26.13.1`
-- **Data Flow**: Local Markdown mirror + optional Yuque API sync; remote pushes require explicit diff review and confirmation
-- **License**: Apache-2.0
-<!-- /automd:compat -->
+[简体中文](README.md) · **English** · [繁體中文](README-zh-TW.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-## Overview
+</div>
 
-`dsh-yuque-sync` bridges Yuque (语雀) knowledge bases with local Markdown workflows in DeepSeek Harness. Pull a clean local mirror for instant offline search and editing, compute exact 3-way diffs before pushing, resolve concurrent edits safely, and never overwrite teammates' cloud revisions by accident.
+`dsh-yuque-sync` (Cordis ID: `perrylink-yuque-sync`) maintains a local-first Yuque knowledge base mirror that preserves `toc.json` hierarchy and `<!-- yuque-lake: ... -->` block metadata for instant offline search. On push, it enforces a `base_sha256` optimistic lock and token-bucket rate limiter, blocking blind overwrites on divergence and generating `.conflict.md` for controlled 3-way resolution.
 
-## Quick Start
+## Key Features
 
-Install the plugin in DeepSeek Harness:
+- **Preserves TOC & Lake Metadata**: Writes `toc.json` ordering and Lake HTML comments on pull so Markdown round-trips never drop structure.
+- **Optimistic-Lock Push Guard**: Verifies `base_sha256` against the remote revision and returns `conflict_blocked` with a `.conflict.md` file instead of overwriting concurrent edits.
+- **Controlled 3-Way Conflict Resolution**: Supports `keep_local`, `accept_remote`, and `custom_content`, refreshing baseline hashes and cleaning up conflict files atomically.
+- **Persistent Token-Bucket Rate Limiter**: Uses atomic `.tmp → rename` updates and persists rate-limit state to avoid Yuque 429 throttling.
+
+## Tools Overview
+
+| Tool | Risk Level | Description |
+| --- | --- | --- |
+| `yuque_pull_mirror` | R1 Local Write | Pulls Yuque docs into a local mirror while preserving TOC, Lake comments, and conflict detection |
+| `yuque_search_local` | R0 Local Read-Only | Runs instant offline full-text search across the local Markdown mirror |
+| `yuque_diff_changes` | R0 Local Read-Only | Compares `base_sha256` baselines to list modified local docs and pending `.conflict.md` files |
+| `yuque_push_guarded` | R2 Guarded Write | Pushes updates with `base_sha256` optimistic-lock and rate-limit checks; blocks overwrites on divergence |
+| `yuque_resolve_conflict` | R1 Local Write | Resolves `.conflict.md` conflicts and refreshes baseline hashes |
+
+## Quick Install
+
+Requirements: DSH `>=0.4.0-rc.1 <0.5.0-0`, Node.js `^24.22.3 || >=26.13.1`.
 
 ```bash
-dsh plugin add dsh-yuque-sync
+dsh plugin --profile <name> add dsh-yuque-sync
 ```
-
-Or configure it in `cordis.patch.yml`:
-
-```yaml
-plugins:
-  perrylink-yuque-sync:
-    mirrorDir: ~/.dsh/yuque-mirror
-    requireConfirmOnPush: true
-```
-
-**First prompt to try**:
-
-> Pull our team handbook repo into the local mirror, search all docs mentioning "deployment checklist", show the diff for my local edits, and prepare a guarded push plan.
-
-## Core Capabilities
-
-- **Local Mirror Pull**: Syncs Yuque docs, metadata, and revision hashes into structured local Markdown (`yuque_pull_mirror`).
-- **Instant Local Search**: Searches mirrored titles, headings, and body content offline (`yuque_search_local`).
-- **Deterministic Change Diffing**: Compares local edits against the last-synced base and remote head (`yuque_diff_changes`).
-- **Confirm-Gated Push**: Enforces dry-run diff previews and explicit confirmation before updating remote docs (`yuque_push_guarded`).
-- **Explicit Conflict Resolution**: Helps resolve divergent local vs remote edits without silent overwrites (`yuque_resolve_conflict`).
-
-## How It Works
-
-1. Sync docs locally with `yuque_pull_mirror`.
-2. Search (`yuque_search_local`) and edit Markdown locally.
-3. Inspect exact changes (`yuque_diff_changes`), resolve any conflicts (`yuque_resolve_conflict`), and run a confirm-gated push (`yuque_push_guarded`).
-
-## Tools
-
-| Tool | Purpose | Side Effects |
-| --- | --- | --- |
-| `yuque_pull_mirror` | Pull or refresh a local Markdown mirror of Yuque documents | Writes local mirror |
-| `yuque_search_local` | Full-text search across locally mirrored Yuque documents | Read-only |
-| `yuque_diff_changes` | Compute line-level diffs and detect remote version drift | Read-only |
-| `yuque_push_guarded` | Preview (`dryRun`) or execute a confirm-gated push to Yuque | Confirm-gated remote write |
-| `yuque_resolve_conflict` | Record conflict resolution choice (keep local, keep remote, or merged) | Updates local mirror state |
 
 ## Configuration
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `mirrorDir` | `string` | `~/.dsh/yuque-mirror` | Local directory for mirrored Markdown docs and sync state |
-| `requireConfirmOnPush` | `boolean` | `true` | Block remote pushes unless explicitly confirmed against the current diff hash |
+This plugin is zero-config and works out of the box without plugin-level config keys. Manage remote Yuque API tokens via `dsh-keyseam` credential handles.
 
-## Security & Privacy Boundaries
+## Security & Data Boundaries
 
-- **Anti-Overwrite Guard**: Tracks base revision hashes so stale local edits cannot silently clobber newer cloud edits.
-- **Token Safety**: Store Yuque personal tokens in `dsh-keyseam` or environment variables; never commit tokens into mirrored repos.
+- **Execution Isolation**: `Plugin Local-Only Mirror + Keyseam Ref` — mirror search, diffing, and 3-way conflict resolution execute locally with atomic writes; external tokens are managed via `dsh-keyseam`.
+- **End-to-End Data Boundary**: `Egress: Unknown (Host-Managed)` — matched document snippets enter the host LLM context according to the host's model endpoint.
+- **Safety Guardrails**: Never force-pushes over diverged remote revisions and exposes no remote document deletion tool.
 
-## Compatibility
+## Documentation & License
 
-Tested against DeepSeek Harness `0.4.0-rc.1`, `@deepseek-ai/cordis` `4.2.x`, and Node.js `24.9+`.
-
-## FAQ
-
-**Can I use `yuque_search_local` and `yuque_diff_changes` offline?**
-Yes. Once pulled, search, editing, and local diffing work completely offline.
-
-## Ecosystem
-
-Part of the **PerryLink DSH Plugin Ecosystem**. Pairs with `dsh-hitl-form`, `dsh-keyseam`, `dsh-read-inbox`, and `dsh-action-ledger`.
-
-## Development & License
-
-```bash
-pnpm install
-pnpm run check
-```
-
-Licensed under the **Apache-2.0** License.
-
-<!-- automd:footer -->
+- Market Listing (ZH): [docs/MARKET-zh.md](docs/MARKET-zh.md)
+- Market Listing (EN): [docs/MARKET-en.md](docs/MARKET-en.md)
+- Screenshot Storyboard: [docs/SCREENSHOT-STORYBOARD.md](docs/SCREENSHOT-STORYBOARD.md)
+- License: [LICENSE](LICENSE)

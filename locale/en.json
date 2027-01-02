@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Yuque Local-First Mirror Sync",
+    "description": "Local-first Yuque knowledge base mirror preserving TOC and Lake metadata with base_sha256 optimistic-lock 3-way conflict protection and token-bucket rate limiting.",
+    "detail": "docs/MARKET-en.md"
+  }
+}

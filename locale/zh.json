@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "语雀本地优先镜像同步",
+    "description": "保留目录树与 Lake 元数据注释的语雀知识库本地镜像，内置 base_sha256 乐观锁三方冲突保护与令牌桶限流。",
+    "detail": "docs/MARKET-zh.md"
+  }
+}
